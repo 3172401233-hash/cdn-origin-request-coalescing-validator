@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cdn-origin-coalescing-validator"
+version = "1.0.0"
+description = "Deterministic validator for version-, range- and validator-aware CDN origin coalescing with bounded queues and recovery storm control."
+readme = "README.md"
+requires-python = ">=3.8"
+dependencies = []
+
+[project.scripts]
+cdn-coalescing-validator = "cdn_coalescing_validator.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cdn_coalescing_validator*"]
+
+[tool.unittest]
+start-dir = "tests"
+pattern = "test_*.py"
